@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Aesthetic Aura</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <h1>Admin Dashboard</h1>
+    <button onclick="logout()">Logout</button>
+
+    <div class="dashboard-container">
+        <input type="text" id="title" placeholder="Pin Title">
+        <input type="text" id="image" placeholder="Image URL">
+        <input type="text" id="description" placeholder="Description">
+        <button onclick="addPin()">Add Pin</button>
+        <p id="msg"></p>
+    </div>
+
+    <script>
+        // 🔥 Firebase Config - apna config yahan paste karo
+        const firebaseConfig = {
+  apiKey: "AIzaSyBqOuGZ4Gw7zHVBKa89hwtFvvNi_Fx7t7s",
+  authDomain: "aesthetic-aura-16873.firebaseapp.com",
+  projectId: "aesthetic-aura-16873",
+  storageBucket: "aesthetic-aura-16873.firebasestorage.app",
+  messagingSenderId: "1047452012823",
+  appId: "1:1047452012823:web:8dd9b94cecb32d39f0e752"
+};
+
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        auth.onAuthStateChanged(user=>{
+            if(!user){
+                window.location.href="admin.html";
+            }
+        });
+
+        function logout(){
+            auth.signOut().then(()=>{ window.location.href="admin.html"; });
+        }
+
+        function addPin(){
+            const title = document.getElementById("title").value;
+            const image = document.getElementById("image").value;
+            const description = document.getElementById("description").value;
+
+            if(!title || !image) { alert("Title & Image URL required!"); return; }
+
+            db.collection("pins").add({
+                title,
+                image,
+                description,
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            }).then(()=>{
+                document.getElementById("msg").innerText = "Pin Added Successfully!";
+                document.getElementById("title").value="";
+                document.getElementById("image").value="";
+                document.getElementById("description").value="";
+            });
+        }
+    </script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

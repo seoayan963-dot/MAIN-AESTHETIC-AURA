@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aesthetic Aura Pins</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <h1>Aesthetic Aura Pins</h1>
+    <div class="pins-container" id="pinsContainer"></div>
+
+    <script>
+        // 🔥 Firebase Config - apna config yahan paste karo
+        const firebaseConfig = {
+  apiKey: "AIzaSyBqOuGZ4Gw7zHVBKa89hwtFvvNi_Fx7t7s",
+  authDomain: "aesthetic-aura-16873.firebaseapp.com",
+  projectId: "aesthetic-aura-16873",
+  storageBucket: "aesthetic-aura-16873.firebasestorage.app",
+  messagingSenderId: "1047452012823",
+  appId: "1:1047452012823:web:8dd9b94cecb32d39f0e752"
+};
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        const pinsContainer = document.getElementById('pinsContainer');
+
+        db.collection("pins").orderBy("createdAt","desc").get().then((snapshot)=>{
+            snapshot.forEach(doc=>{
+                const data = doc.data();
+                const card = document.createElement("div");
+                card.classList.add("pin-card");
+                card.innerHTML = `
+                    <img src="${data.image}" alt="${data.title}">
+                    <h3>${data.title}</h3>
+                    <p>${data.description}</p>
+                `;
+                pinsContainer.appendChild(card);
+            })
+        })
+    </script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
